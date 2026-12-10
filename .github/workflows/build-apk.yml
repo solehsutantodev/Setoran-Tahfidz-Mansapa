@@ -19,7 +19,7 @@ jobs:
           cache: true
 
       - name: Buat konfigurasi Android
-        run: flutter create . --platforms=android
+        run: flutter create . --project-name setoran_tahfidz_mansapa --platforms=android
 
       - name: Ambil dependencies
         run: flutter pub get
