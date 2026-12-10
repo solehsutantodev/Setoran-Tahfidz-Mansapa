@@ -1,0 +1,38 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Setup Android
+        working-directory: buku_setoran_tahfidz
+        run: flutter create . --project-name setoran_tahfidz_mansapa --platforms=android
+
+      - name: Install dependencies
+        working-directory: buku_setoran_tahfidz
+        run: flutter pub get
+
+      - name: Build APK
+        working-directory: buku_setoran_tahfidz
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SETORAN-TAHFIDZ-MANSAPA-APK
+          path: buku_setoran_tahfidz/build/app/outputs/flutter-apk/app-release.apk
